@@ -1,11 +1,12 @@
 
 import java.io.File;
 import java.nio.file.Files;
+import java.security.*;
 import java.util.ArrayList;
 import java.util.List;
 
 class DigestCalculator {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws NoSuchAlgorithmException {
         /* Arguments parsing */
         // if (args.length < 3) {
         //     System.err.println("Args must be: digest type, path to files and path to digest list");
@@ -32,17 +33,22 @@ class DigestCalculator {
             System.err.println("Error: The path '" + pathToFiles + "' does not exist or is not a directory.");
             System.exit(1);
         }
+        
+        MessageDigest messageDigest = MessageDigest.getInstance(digestType);
 
         /* Main loop */
         for (File file : filesFolder.listFiles()) {
             try {
-                String fileContent = Files.readString(file.toPath());
-                System.out.println(fileContent);
+                byte[] fileContentBytes = Files.readAllBytes(file.toPath());
+                messageDigest.update(fileContentBytes);
+                byte [] digest = messageDigest.digest();
+                System.out.println( "\nDigest length: " + digest.length * 8 + "bits" );
+
             } catch (Exception e) {
+                System.err.println("Error reading file " + file.getName());
+                continue;
             }
 
         }
-
-
     }
 }
