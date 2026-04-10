@@ -6,7 +6,7 @@ SRC_DIR = .
 BIN_DIR = .
 SOURCES = $(wildcard $(SRC_DIR)/*.java)
 CLASSES = $(SOURCES:$(SRC_DIR)/%.java=$(BIN_DIR)/%.class)
-ARGS = "SHA256" "resources/" "."
+ARGS = "SHA256" "Arquivos/" "ArqListaDigest.xml"
 
 # Default target
 all: $(CLASSES)
